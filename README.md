@@ -22,6 +22,12 @@ yarn build
 yarn preview
 ```
 
+## Deploy ke GitHub Pages
+
+Workflow GitHub Actions otomatis membangun dan menerbitkan aplikasi saat ada push ke branch `main`. Di pengaturan repository, buka **Settings → Pages** dan ubah **Build and deployment → Source** menjadi **GitHub Actions**. Setelah workflow selesai, aplikasi tersedia di https://dzikrikhairizal02.github.io/bengkel-POS/.
+
+Build Actions memakai base path repository `/bengkel-POS/`; build lokal tetap memakai `/`.
+
 ## Fitur
 
 - **Dashboard**: ringkasan omzet hari ini, jumlah servis, nilai stok, daftar stok menipis, dan grafik pendapatan responsif 7 hari terakhir
