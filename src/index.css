@@ -27,21 +27,109 @@ body {
 }
 
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  @page invoice-a5 {
+    size: A5 portrait;
+    margin: 8mm;
+  }
+  @page invoice-thermal {
+    size: 80mm auto;
+    margin: 0;
+  }
+
   body * {
     visibility: hidden;
   }
   #invoice-print-area,
-  #invoice-print-area * {
+  #invoice-print-area *,
+  #opname-print-area,
+  #opname-print-area * {
     visibility: visible;
-  }
-  #invoice-print-area {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 80mm;
-    padding: 4mm;
   }
   .no-print {
     display: none !important;
+  }
+  .invoice-modal {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    z-index: auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+  .invoice-modal > div {
+    width: 80mm;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    overflow: visible;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .invoice-modal-a5 > div {
+    width: 100%;
+  }
+  .invoice-paper {
+    box-sizing: border-box;
+    margin: 0 auto;
+    color: #000;
+    background: #fff;
+  }
+  .invoice-paper-thermal {
+    page: invoice-thermal;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 72mm;
+    padding: 4mm;
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+  .invoice-paper-a5 {
+    page: invoice-a5;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 132mm;
+    padding: 4mm;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+  .opname-table-wrapper {
+    overflow: visible !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  #opname-print-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+    color: #000;
+    background: #fff;
+  }
+  #opname-print-area table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  #opname-print-area th,
+  #opname-print-area td {
+    border: 1px solid #64748b;
+    padding: 6px;
+    text-align: left;
+  }
+  #opname-print-area input {
+    border: 0;
+    padding: 0;
+    color: #000;
+  }
+  #opname-print-area button {
+    display: none;
   }
 }
