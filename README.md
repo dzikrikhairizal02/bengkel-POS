@@ -57,11 +57,4 @@ Mode Lokal menyimpan akun dan data di browser, sehingga perlindungan sesi lokal 
 
 Di Kasir, tiket yang disimpan ke antrean tidak mengurangi stok. Stok diperiksa dan dikurangi dari cabang aktif saat tiket dilunasi; transaksi antrean tidak dihitung sebagai omzet atau komisi. KM servis berikutnya dihitung 2.000 km dari KM saat ini. Terapkan ulang `supabase/schema.sql` untuk menambahkan dukungan tabel/RPC paket sebelumnya, booking publik, cabang, stok cabang, dan transfer stok. Untuk booking publik Cloud, database harus memiliki tepat satu profil Owner bengkel agar permintaan tanpa login memiliki tujuan tenant yang jelas. Pengaturan paket demo dan riwayat tutup shift disimpan lokal di IndexedDB perangkat, termasuk saat aplikasi berjalan dengan cache mode Cloud.
 
-Akun demo Mode Lokal:
-
-| Peran | Username | Password | PIN layar kunci |
-| --- | --- | --- | --- |
-| Owner | `owner` | `admin123` | `123456` |
-| Kasir | `kasir` | `kasir123` | `111111` |
-
 Tombol Isi Demo mengisi username dan password ke formulir; pengguna tetap menekan tombol Masuk. Data kredensial lokal disimpan sebagai hash SHA-256 di IndexedDB.
